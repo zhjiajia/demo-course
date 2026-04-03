@@ -3,7 +3,6 @@ import {
   BrowserRouter,
   Link,
   NavLink,
-  Outlet,
   Route,
   Routes,
   useLocation,
@@ -28,28 +27,24 @@ const statusLabels: Record<DemoStatus, string> = {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<StageLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path=":slug/:childSlug/*" element={<ChildDemoRoute />} />
-          <Route path=":slug/*" element={<DemoRoute />} />
-          <Route path="*" element={<MissingRoute />} />
-        </Route>
-      </Routes>
+      <AppStage />
     </BrowserRouter>
   )
 }
 
-function StageLayout() {
+function AppStage() {
   const location = useLocation()
 
   return (
-    <div className="stage-layout">
+    <>
       <StageOrb key={location.pathname} />
-      <main className="stage-layout__content">
-        <Outlet />
-      </main>
-    </div>
+      <Routes>
+        <Route element={<HomePage />} path="/" />
+        <Route element={<ChildDemoRoute />} path=":slug/:childSlug/*" />
+        <Route element={<DemoRoute />} path=":slug/*" />
+        <Route element={<MissingRoute />} path="*" />
+      </Routes>
+    </>
   )
 }
 

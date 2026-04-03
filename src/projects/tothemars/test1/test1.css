@@ -1,0 +1,266 @@
+/* ================================================================== */
+/*  Test1 — fullpage.js game integration tech validation               */
+/* ================================================================== */
+
+.t1 {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.t1 .section {
+  position: relative;
+}
+
+/* ── Content wrapper ───────────────────────────────────────────────── */
+.t1__content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 800px;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ── Typography ────────────────────────────────────────────────────── */
+.t1__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.t1__desc {
+  margin: 0;
+  max-width: 560px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(26, 26, 46, 0.7);
+}
+
+.t1__bluecore-voice {
+  font-style: italic;
+  color: #5b8dad;
+  font-size: 1.3rem;
+}
+
+.t1__scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  color: rgba(26, 26, 46, 0.4);
+}
+
+/* ── Step dots ─────────────────────────────────────────────────────── */
+.t1__steps {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.t1__step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(90, 62, 43, 0.15);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.t1__step-dot--done {
+  background: #5a3e2b;
+}
+
+.t1__step-dot--next {
+  background: rgba(90, 62, 43, 0.35);
+  transform: scale(1.3);
+}
+
+/* ── Section indicator ─────────────────────────────────────────────── */
+.t1__indicator {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 30;
+}
+
+.t1__indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(90, 62, 43, 0.18);
+  position: relative;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.t1__indicator-dot--active {
+  background: #5a3e2b;
+  transform: scale(1.3);
+}
+
+.t1__indicator-label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(90, 62, 43, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.t1__indicator-dot--active .t1__indicator-label {
+  opacity: 1;
+}
+
+/* ================================================================== */
+/*  Game                                                               */
+/* ================================================================== */
+
+.t1-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 24px;
+  box-sizing: border-box;
+}
+
+.t1-game__title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.t1-game__hint {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(26, 26, 46, 0.5);
+}
+
+/* ── Slots ─────────────────────────────────────────────────────────── */
+.t1-game__slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.t1-game__slot {
+  min-height: 120px;
+  border: 2px dashed rgba(90, 62, 43, 0.25);
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.t1-game__slot:hover {
+  border-color: rgba(91, 141, 173, 0.5);
+  background: rgba(91, 141, 173, 0.04);
+}
+
+.t1-game__slot--wrong {
+  border-color: #c0392b;
+  background: rgba(192, 57, 43, 0.06);
+  animation: t1-shake 0.4s ease;
+}
+
+.t1-game__slot--filled {
+  border-color: rgba(122, 154, 109, 0.5);
+  background: rgba(122, 154, 109, 0.06);
+}
+
+.t1-game__slot-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(26, 26, 46, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.t1-game__placed-card {
+  font-size: 0.8rem;
+  color: #1a1a2e;
+  background: rgba(196, 149, 106, 0.12);
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────── */
+.t1-game__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  min-height: 60px;
+}
+
+.t1-game__card {
+  padding: 10px 18px;
+  background: #fff;
+  border: 1px solid rgba(90, 62, 43, 0.2);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.t1-game__card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.t1-game__card:active {
+  cursor: grabbing;
+}
+
+/* ── Success ───────────────────────────────────────────────────────── */
+.t1-game__success {
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  background: rgba(91, 141, 173, 0.1);
+  border: 1px solid rgba(91, 141, 173, 0.3);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #5b8dad;
+}
+
+/* ── Animations ────────────────────────────────────────────────────── */
+@keyframes t1-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}

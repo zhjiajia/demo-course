@@ -15,3 +15,4 @@
 ## 文档记录
 - [demo 编写手册](./demo-authoring.md)
 - [沉浸式前端开源库调研](./open-source-libraries.md)
+- [Playwright + Chromium 前端运行时调试法](./playwright-chromium-debugging.md)

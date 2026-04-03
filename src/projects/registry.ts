@@ -61,50 +61,46 @@ function childComponentPath(path: string) {
   return path.replace('/meta.ts', '/index.tsx')
 }
 
-function buildTopLevelComponent(path: string) {
-  const loader = topLevelComponentModules[topLevelComponentPath(path)]
-
-  if (!loader) {
-    throw new Error(`Missing top-level demo component for ${path}`)
-  }
-
-  return lazy(loader)
-}
-
-function buildChildComponent(path: string) {
-  const loader = childComponentModules[childComponentPath(path)]
-
-  if (!loader) {
-    throw new Error(`Missing child demo component for ${path}`)
-  }
-
-  return lazy(loader)
-}
-
 export const demos: DemoEntry[] = sortEntries(
-  Object.entries(topLevelMetaModules).map(([path, meta]) => {
+  Object.entries(topLevelMetaModules).flatMap(([path, meta]) => {
     const { slug } = parseTopLevelPath(path)
+    const loader = topLevelComponentModules[topLevelComponentPath(path)]
 
-    return {
-      ...meta,
-      component: buildTopLevelComponent(path),
-      routePath: `/${slug}`,
-      slug,
+    if (!loader) {
+      console.warn(`Skipping top-level demo "${slug}": missing index.tsx`)
+      return []
     }
+
+    return [
+      {
+        ...meta,
+        component: lazy(loader),
+        routePath: `/${slug}`,
+        slug,
+      },
+    ]
   }),
 )
 
 export const childDemos: DemoEntry[] = sortEntries(
-  Object.entries(childMetaModules).map(([path, meta]) => {
+  Object.entries(childMetaModules).flatMap(([path, meta]) => {
     const { parentSlug, slug } = parseChildPath(path)
+    const loader = childComponentModules[childComponentPath(path)]
 
-    return {
-      ...meta,
-      component: buildChildComponent(path),
-      parentSlug,
-      routePath: `/${parentSlug}/${slug}`,
-      slug,
+    if (!loader) {
+      console.warn(`Skipping child demo "${parentSlug}/${slug}": missing index.tsx`)
+      return []
     }
+
+    return [
+      {
+        ...meta,
+        component: lazy(loader),
+        parentSlug,
+        routePath: `/${parentSlug}/${slug}`,
+        slug,
+      },
+    ]
   }),
 )
 
