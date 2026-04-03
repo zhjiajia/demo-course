@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #f6f0e4;
+  --bg-soft: rgba(255, 250, 241, 0.75);
+  --card: rgba(255, 250, 243, 0.84);
+  --card-strong: rgba(254, 247, 236, 0.96);
+  --line: rgba(36, 55, 53, 0.14);
+  --line-strong: rgba(36, 55, 53, 0.22);
+  --text: #17322d;
+  --text-soft: #536660;
+  --accent: #0f766e;
+  --accent-strong: #0b4f4a;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --warm: #e77b57;
+  --warm-soft: rgba(231, 123, 87, 0.16);
+  --shadow: 0 24px 48px rgba(23, 50, 45, 0.12);
+  --shadow-soft: 0 16px 24px rgba(23, 50, 45, 0.08);
+  --sans: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  --serif: 'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;
+  --mono: 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', monospace;
+  color-scheme: light;
+  color: var(--text);
+  font: 18px/1.5 var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(231, 123, 87, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.2), transparent 26%),
+    linear-gradient(180deg, #f8f2e8 0%, #f3ecdf 100%);
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  border-radius: 999px;
+  background: rgba(23, 50, 45, 0.08);
+  color: var(--accent-strong);
+  font: 0.92rem/1.4 var(--mono);
+  padding: 0.22rem 0.55rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (max-width: 720px) {
+  :root {
+    font-size: 16px;
+  }
+}

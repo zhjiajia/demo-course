@@ -1,0 +1,131 @@
+.mars-hub {
+  display: grid;
+  gap: 24px;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.mars-hub__hero,
+.mars-hub__card {
+  border: 1px solid rgba(31, 41, 55, 0.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 120, 60, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(252, 247, 244, 0.94));
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.mars-hub__hero {
+  padding: 32px;
+  display: grid;
+  gap: 20px;
+}
+
+.mars-hub__copy {
+  display: grid;
+  gap: 14px;
+}
+
+.mars-hub__eyebrow {
+  margin: 0;
+  color: #a6533b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mars-hub__copy h2 {
+  margin: 0;
+  color: #182033;
+  font-family: var(--serif);
+  letter-spacing: -0.03em;
+}
+
+.mars-hub__lead,
+.mars-hub__card p {
+  margin: 0;
+  color: rgba(24, 32, 51, 0.8);
+  line-height: 1.7;
+}
+
+.mars-hub__actions,
+.mars-hub__tags,
+.mars-hub__grid {
+  display: grid;
+  gap: 12px;
+}
+
+.mars-hub__actions {
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+}
+
+.mars-hub__pill,
+.mars-hub__tag {
+  width: fit-content;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mars-hub__pill {
+  padding: 0.5rem 0.85rem;
+  background: rgba(166, 83, 59, 0.08);
+  color: #8d4629;
+}
+
+.mars-hub__grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.mars-hub__card {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.mars-hub__card h3 {
+  margin: 0;
+  color: #182033;
+  font-family: var(--serif);
+  letter-spacing: -0.03em;
+}
+
+.mars-hub__tag {
+  padding: 0.4rem 0.72rem;
+  background: rgba(24, 32, 51, 0.06);
+  color: rgba(24, 32, 51, 0.82);
+}
+
+.mars-hub__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.78rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8d4629, #d97240);
+  box-shadow: 0 16px 32px rgba(141, 70, 41, 0.2);
+  color: #fff9f7;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mars-hub__button:hover,
+.mars-hub__button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 38px rgba(141, 70, 41, 0.24);
+}
+
+.mars-hub__button--secondary {
+  background: linear-gradient(135deg, #4f3424, #7f5339);
+}
+
+@media (max-width: 820px) {
+  .mars-hub__actions {
+    grid-auto-flow: row;
+  }
+}

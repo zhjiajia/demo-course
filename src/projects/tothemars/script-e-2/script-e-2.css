@@ -1,0 +1,284 @@
+/* ================================================================== */
+/*  Script-E-2 — particle sci-fi narrative                            */
+/* ================================================================== */
+
+.se2 {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  color: #e2edf8;
+}
+
+.se2 .section {
+  position: relative;
+}
+
+.se2__content {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  width: min(1000px, 100%);
+  padding: 0 24px;
+  text-align: center;
+}
+
+.se2__layer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.se2__canvas-shell {
+  position: relative;
+  width: min(760px, 100%);
+  aspect-ratio: 16 / 10;
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(3, 12, 20, 0.88), rgba(7, 18, 32, 0.78)),
+    radial-gradient(circle at 50% 20%, rgba(103, 232, 249, 0.1), transparent 30%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 30px 80px rgba(3, 9, 18, 0.4);
+}
+
+.se2__canvas-shell::before,
+.se2__canvas-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.se2__canvas-shell::before {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 100%);
+}
+
+.se2__canvas-shell::after {
+  inset: 10px;
+  border: 1px solid rgba(103, 232, 249, 0.08);
+  border-radius: 24px;
+}
+
+.se2__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.se2__header {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 720px;
+}
+
+.se2__eyebrow {
+  color: rgba(125, 211, 252, 0.76);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.se2__title {
+  margin: 0;
+  color: #f8fbff;
+  font-family: var(--sans);
+  font-size: clamp(2rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+
+.se2__subtitle {
+  color: rgba(226, 237, 248, 0.7);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.se2__desc {
+  max-width: 700px;
+  color: rgba(226, 237, 248, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.86;
+}
+
+.se2__card,
+.se2__tail {
+  width: min(760px, 100%);
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 30, 0.82), rgba(7, 15, 24, 0.72)),
+    radial-gradient(circle at top left, rgba(103, 232, 249, 0.08), transparent 28%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 18px 42px rgba(3, 9, 18, 0.24);
+  text-align: left;
+}
+
+.se2__card-kicker,
+.se2__tail-title {
+  color: rgba(103, 232, 249, 0.82);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.se2__card-title {
+  margin: 0;
+  color: #f8fbff;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.se2__card-body {
+  color: rgba(226, 237, 248, 0.72);
+  font-size: 0.98rem;
+  line-height: 1.78;
+}
+
+.se2__metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.se2__metric {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.46rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  background: rgba(103, 232, 249, 0.08);
+  color: rgba(226, 237, 248, 0.9);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.se2__steps {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 12;
+}
+
+.se2__step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.se2__step-dot--done {
+  background: rgba(103, 232, 249, 0.9);
+}
+
+.se2__step-dot--next {
+  background: rgba(226, 237, 248, 0.7);
+  transform: scale(1.28);
+}
+
+.se2__indicator {
+  position: fixed;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 30;
+}
+
+.se2__indicator-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.se2__indicator-dot--active {
+  background: #67e8f9;
+  transform: scale(1.25);
+  box-shadow: 0 0 18px rgba(103, 232, 249, 0.45);
+}
+
+.se2__indicator-label {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  color: rgba(226, 237, 248, 0.62);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.se2__indicator-dot--active .se2__indicator-label {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .se2__content {
+    gap: 1.15rem;
+  }
+
+  .se2__canvas-shell {
+    width: min(680px, 100%);
+  }
+}
+
+@media (max-width: 720px) {
+  .se2__content {
+    padding: 0 18px;
+  }
+
+  .se2__canvas-shell {
+    border-radius: 24px;
+  }
+
+  .se2__card,
+  .se2__tail {
+    padding: 1rem 1rem 1.05rem;
+    border-radius: 20px;
+  }
+
+  .se2__desc {
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .se2__indicator {
+    right: 12px;
+  }
+
+  .se2__indicator-label {
+    display: none;
+  }
+}

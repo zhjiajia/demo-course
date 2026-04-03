@@ -1,0 +1,268 @@
+/* ================================================================== */
+/*  Script-E — fullpage.js + discrete step entrance, bright theme     */
+/* ================================================================== */
+
+.se {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Sections ──────────────────────────────────────────────────────── */
+.se .section {
+  position: relative;
+}
+
+/* ── Content wrapper ───────────────────────────────────────────────── */
+.se__content {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 800px;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ── Title ──────────────────────────────────────────────────────────── */
+.se__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1a1a2e;
+}
+
+/* ── Description ───────────────────────────────────────────────────── */
+.se__desc {
+  margin: 0;
+  max-width: 600px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(26, 26, 46, 0.72);
+}
+
+/* ── Cycle ─────────────────────────────────────────────────────────── */
+.se__cycle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.se__cycle-node {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(26, 26, 46, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: rgba(26, 26, 46, 0.04);
+}
+
+.se__cycle-arrow {
+  font-size: 1.2rem;
+  color: rgba(26, 26, 46, 0.3);
+  user-select: none;
+}
+
+/* ── Word pair ─────────────────────────────────────────────────────── */
+.se__word-pair {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.se__word {
+  padding: 0.7rem 1.5rem;
+  border: 1px solid rgba(26, 26, 46, 0.12);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: #1a1a2e;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.se__word-plus {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(26, 26, 46, 0.35);
+}
+
+/* ── Examples grid ─────────────────────────────────────────────────── */
+.se__examples {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 520px;
+  width: 100%;
+}
+
+.se__example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(26, 26, 46, 0.08);
+  text-align: left;
+}
+
+.se__example-card strong {
+  font-size: 1rem;
+  color: #1a1a2e;
+}
+
+.se__example-card span {
+  font-size: 0.85rem;
+  color: rgba(26, 26, 46, 0.55);
+}
+
+/* ── Compare cards ─────────────────────────────────────────────────── */
+.se__compare {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.se__compare-card {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(26, 26, 46, 0.08);
+  text-align: left;
+}
+
+.se__compare-card--smart {
+  border-color: rgba(59, 130, 180, 0.35);
+  background: rgba(59, 130, 180, 0.08);
+}
+
+.se__compare-label {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.se__compare-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(26, 26, 46, 0.65);
+}
+
+/* ── Conclusion ────────────────────────────────────────────────────── */
+.se__conclusion {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #3b82b4;
+}
+
+/* ── Step dots (bottom center) ─────────────────────────────────────── */
+.se__steps {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.se__step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(26, 26, 46, 0.15);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.se__step-dot--done {
+  background: #1a1a2e;
+}
+
+.se__step-dot--next {
+  background: rgba(26, 26, 46, 0.35);
+  transform: scale(1.3);
+}
+
+/* ── Section indicator (right side) ────────────────────────────────── */
+.se__indicator {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 30;
+}
+
+.se__indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(26, 26, 46, 0.18);
+  position: relative;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.se__indicator-dot--active {
+  background: #1a1a2e;
+  transform: scale(1.3);
+}
+
+.se__indicator-label {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(26, 26, 46, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.se__indicator-dot--active .se__indicator-label {
+  opacity: 1;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .se__examples {
+    grid-template-columns: 1fr;
+  }
+
+  .se__cycle-node {
+    width: 54px;
+    height: 54px;
+    font-size: 0.8rem;
+  }
+
+  .se__indicator {
+    right: 12px;
+  }
+}
