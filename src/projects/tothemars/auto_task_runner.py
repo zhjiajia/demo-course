@@ -316,7 +316,7 @@ def run_claude(prompt: str, timeout_minutes: int = 30) -> tuple[bool, str]:
     cmd = [
         "claude",
         "--print",      # 非交互模式，输出结果后退出
-        "--dangerously-skip-permissions",  # 跳过权限确认（自动化需要）
+        "--allowedTools", "Bash", "Edit", "Write", "Read", "Glob", "Grep", "Agent",
         "-p", full_prompt,
     ]
 
