@@ -52,6 +52,13 @@ const LOG_CARDS: LogCard[] = [
 
 const SLOTS = ['感知', '理解', '学习', '决策'] as const
 
+const BG = {
+  paper: '#fffdf9',
+  warm: '#fff8f2',
+  soft: '#f8f2eb',
+  mist: '#f4ede6',
+} as const
+
 /* ------------------------------------------------------------------ */
 /*  DragGame — drag log cards into module slots                        */
 /* ------------------------------------------------------------------ */
@@ -1009,37 +1016,42 @@ const KP_GROUPS: KPGroup[] = [
     pages: [
       /* ── Page 1: 蓝核首次通电 ──────────────────────────────────── */
       {
-        bg: '#1a1a2e',
+        bg: BG.paper,
         elements: [
+          <p className="sf1__eyebrow" key="eyebrow1">Repair Log 01</p>,
           <BlueCoreGlow key="glow1" />,
-          <p className="sf1__boot-text" key="boot1">
-            <span className="sf1__cursor-blink">_</span>
+          <h2 className="sf1__title" key="t1-1">蓝核修复记录</h2>,
+          <p className="sf1__desc" key="d1-1">
+            蓝核已经重新通电，但智能核心仍然裂成四块。接下来的任务，是把它一块一块重新唤醒。
           </p>,
-          <p className="sf1__boot-text" key="boot2">系统自检中...</p>,
-          <p className="sf1__boot-text sf1__boot-text--warn" key="boot3">
-            ⚠ 检测到异常：智能模块碎裂
+          <div className="sf1__definition" key="def1">
+            目标：找回感知、理解、学习、决策四个关键模块
+          </div>,
+          <p className="sf1__bluecore-voice" key="v1-1">
+            "我好像醒了……但脑海里还缺了很多东西。"
           </p>,
         ],
       },
 
       /* ── Page 2: 自检结果 ──────────────────────────────────────── */
       {
-        bg: '#1e1e32',
+        bg: BG.warm,
         elements: [
-          <h2 className="sf1__title sf1__title--dark" key="t2-1">系统自检报告</h2>,
+          <p className="sf1__eyebrow" key="eyebrow2">System Check</p>,
+          <h2 className="sf1__title" key="t2-1">修复前状态检查</h2>,
           <ModulePanel key="panel2" />,
-          <p className="sf1__bluecore-voice sf1__bluecore-voice--dark" key="v2-1">
-            "智能模块碎裂为四块，全部离线。"
+          <p className="sf1__bluecore-voice" key="v2-1">
+            "四个模块都还没有亮起来……我只能勉强维持清醒。"
           </p>,
-          <p className="sf1__desc sf1__desc--dark" key="d2-1" style={{ fontWeight: 600 }}>
-            学徒，在修复之前，你需要先理解：什么是智能？
+          <p className="sf1__desc" key="d2-1" style={{ fontWeight: 600 }}>
+            学徒，要真正修好蓝核，得先理解：什么是智能？
           </p>,
         ],
       },
 
       /* ── Page 3: 石头类比 + 感知 ───────────────────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t3-1">路上的石头</h2>,
           <p className="sf1__desc" key="d3-1">
@@ -1062,7 +1074,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── Page 4: 理解 ──────────────────────────────────────────── */
       {
-        bg: '#faf6f1',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t4-1">这是什么？</h2>,
           <p className="sf1__desc" key="d4-1">
@@ -1082,7 +1094,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── Page 5: 学习 ──────────────────────────────────────────── */
       {
-        bg: '#f0ebe4',
+        bg: BG.mist,
         elements: [
           <h2 className="sf1__title" key="t5-1">上次被绊倒的记忆</h2>,
           <p className="sf1__desc" key="d5-1">
@@ -1102,7 +1114,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── Page 6: 决策 ──────────────────────────────────────────── */
       {
-        bg: '#f5f0ea',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t6-1">怎么办？</h2>,
           <p className="sf1__desc" key="d6-1">
@@ -1122,7 +1134,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── Page 7: 智能循环总结 ──────────────────────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t7-1">这就是智能</h2>,
           <p className="sf1__desc" key="d7-1">
@@ -1142,14 +1154,14 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── Page 8: 游戏页 — 拖拽旧日志到模块槽位 ────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game',
       },
 
       /* ── Page 9: 结果页 — 模块初始化 + 蓝核第一句话 ────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result',
       },
@@ -1162,16 +1174,19 @@ const KP_GROUPS: KPGroup[] = [
     pages: [
       /* ── KP2 Page 1: 蓝核的疑问 ─────────────────────────────────── */
       {
-        bg: '#1e1e32',
+        bg: BG.paper,
         elements: [
+          <p className="sf1__eyebrow" key="eyebrow-kp2">Identity Check</p>,
           <BlueCoreGlow key="glow-kp2" />,
-          <p className="sf1__bluecore-voice sf1__bluecore-voice--dark" key="v-kp2-1">
-            "我……是什么？"
+          <h2 className="sf1__title" key="t-kp2-1">蓝核的第一个问题</h2>,
+          <p className="sf1__bluecore-voice" key="v-kp2-1">
+            "我已经会感觉、会判断……那我到底算什么？"
           </p>,
-          <p className="sf1__bluecore-voice sf1__bluecore-voice--dark" key="v-kp2-2">
-            "我算是有智能的吗？还是只是一台会动的机器？"
+          <p className="sf1__desc" key="d-kp2-1">
+            我们刚刚修好了“智能”的四个核心环节，但这还不等于回答完问题。
+            接下来，要帮蓝核确认它为什么会被称作 AI。
           </p>,
-          <p className="sf1__desc sf1__desc--dark" key="d-kp2-1" style={{ fontWeight: 600 }}>
+          <p className="sf1__desc" key="d-kp2-2" style={{ fontWeight: 600 }}>
             学徒，要回答蓝核的问题，你需要先了解——什么是 AI？
           </p>,
         ],
@@ -1179,7 +1194,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP2 Page 2: AI 的定义 + 举例 ───────────────────────────── */
       {
-        bg: '#f5f0ea',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t-kp2-2">AI = 人造的智能</h2>,
           <div className="sf1__definition" key="def-kp2">
@@ -1199,7 +1214,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP2 Page 3: AI vs 人类思考方式对比 ─────────────────────── */
       {
-        bg: '#faf6f1',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t-kp2-3">AI 和人类，想问题的方式不一样</h2>,
           <p className="sf1__desc" key="d-kp2-4">
@@ -1219,14 +1234,14 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP2 Page 4: 游戏页 — 三选一投票 ────────────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game' as const,
       },
 
       /* ── KP2 Page 5: 结果页 — 蓝核确认身份 ─────────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result' as const,
       },
@@ -1238,7 +1253,7 @@ const KP_GROUPS: KPGroup[] = [
     label: 'KP3',
     pages: [
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t3-1">实验室里的设备</h2>,
           <p className="sf1__desc" key="d3-1">
@@ -1250,7 +1265,7 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#faf6f1',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t3-2">自动运行，不一定是 AI</h2>,
           <p className="sf1__desc" key="d3-3">
@@ -1283,7 +1298,7 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#f1ece5',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t3-3">规则驱动 vs 数据驱动</h2>,
           <p className="sf1__desc" key="d3-4">
@@ -1313,12 +1328,12 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game' as const,
       },
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result' as const,
       },
@@ -1331,27 +1346,30 @@ const KP_GROUPS: KPGroup[] = [
     pages: [
       /* ── KP4 Page 1: 蓝核还是"瞎的" ───────────────────────────── */
       {
-        bg: '#1e1e32',
+        bg: BG.paper,
         elements: [
+          <p className="sf1__eyebrow" key="eyebrow-kp4">Perception Repair</p>,
           <BlueCoreGlow key="glow-kp4" />,
-          <p className="sf1__bluecore-voice sf1__bluecore-voice--dark" key="v-kp4-1">
-            "我什么都看不到……传感器全部离线。"
+          <h2 className="sf1__title" key="t-kp4-1">蓝核还是“看不见”</h2>,
+          <p className="sf1__bluecore-voice" key="v-kp4-1">
+            "我能思考，但世界还没有真正传进来。"
           </p>,
-          <p className="sf1__desc sf1__desc--dark" key="d-kp4-1">
-            蓝核已经恢复了智能核心、确认了自己的身份、识别了周围的设备——
+          <p className="sf1__desc" key="d-kp4-1">
+            蓝核已经恢复了智能核心、确认了自己的身份，也识别了周围哪些设备更聪明。
           </p>,
-          <p className="sf1__desc sf1__desc--dark" key="d-kp4-2">
-            但它依然是<strong>"瞎"</strong>的。感知模块需要修复。
+          <p className="sf1__desc" key="d-kp4-2">
+            可如果没有感知通道，它依然像隔着一层玻璃站在世界外面：
+            有大脑，却收不到外面的信息。
           </p>,
-          <p className="sf1__desc sf1__desc--dark" key="d-kp4-3" style={{ fontWeight: 600 }}>
-            没有感知，AI 就像蒙住眼睛的人——有大脑，却无法接收世界。
-          </p>,
+          <div className="sf1__definition" key="def-kp4-intro">
+            感知 = 把现实世界转成 AI 能处理的数据入口
+          </div>,
         ],
       },
 
       /* ── KP4 Page 2: AI看到的不是画面 ──────────────────────────── */
       {
-        bg: '#f0ebe4',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t-kp4-2">AI "看"到的不是画面</h2>,
           <p className="sf1__desc" key="d-kp4-4">
@@ -1374,7 +1392,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP4 Page 3: 视觉/听觉/动作感知分类 ───────────────────── */
       {
-        bg: '#f5f0ea',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t-kp4-3">三种感知通道</h2>,
           <p className="sf1__desc" key="d-kp4-7">
@@ -1394,14 +1412,14 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP4 Page 4: 游戏页 — 摄像头感知体验 ─────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game' as const,
       },
 
       /* ── KP4 Page 5: 结果页 — 感知模块上线 ────────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result' as const,
       },
@@ -1414,7 +1432,7 @@ const KP_GROUPS: KPGroup[] = [
     pages: [
       /* ── KP5 Page 1: 蓝核能看到但认不出 ─────────────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t5-1">看到了，但认不出</h2>,
           <p className="sf1__bluecore-voice" key="v5-1">
@@ -1432,7 +1450,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP5 Page 2: 什么是模式识别 ──────────────────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t5-2">模式识别：从样本中学特征</h2>,
           <p className="sf1__desc" key="d5-3">
@@ -1451,7 +1469,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP5 Page 3: 类比——学认字 ────────────────────────────────── */
       {
-        bg: '#f0ebe4',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t5-3">类比：你是怎么学认字的？</h2>,
           <p className="sf1__desc" key="d5-5">
@@ -1469,14 +1487,14 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP5 Page 4: 游戏页 — Quick Draw 占位 ───────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game' as const,
       },
 
       /* ── KP5 Page 5: 结果页 — 模式识别模块上线 ─────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result' as const,
       },
@@ -1489,7 +1507,7 @@ const KP_GROUPS: KPGroup[] = [
     pages: [
       /* ── KP6 Page 1: 火星基地废料处理中心堆满物资 ─────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t6-1">废料处理中心</h2>,
           <p className="sf1__bluecore-voice" key="v6-1">
@@ -1511,7 +1529,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP6 Page 2: 分类流程 ────────────────────────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t6-4">分类是怎么学会的？</h2>,
           <p className="sf1__desc" key="d6-4">
@@ -1531,7 +1549,7 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP6 Page 3: 置信度概念 ──────────────────────────────────── */
       {
-        bg: '#f0ebe4',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t6-7">置信度：AI 有多"确定"？</h2>,
           <p className="sf1__desc" key="d6-7">
@@ -1556,14 +1574,14 @@ const KP_GROUPS: KPGroup[] = [
 
       /* ── KP6 Page 4: 游戏页 — 废料分类训练师 ─────────────────── */
       {
-        bg: '#eee8e0',
+        bg: BG.soft,
         elements: [],
         pageType: 'game' as const,
       },
 
       /* ── KP6 Page 5: 结果页 — 基础分类能力启用 ────────────────── */
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [],
         pageType: 'result' as const,
       },
@@ -1575,7 +1593,7 @@ const KP_GROUPS: KPGroup[] = [
     label: 'KP7',
     pages: [
       {
-        bg: '#f5f2ee',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t7-1">为什么蓝核还是"笨"的？</h2>,
           <p className="sf1__desc" key="d7-1">
@@ -1587,7 +1605,7 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#f0ebe4',
+        bg: BG.soft,
         elements: [
           <h2 className="sf1__title" key="t7-2">传统程序和 AI，学东西的方式不一样</h2>,
           <p className="sf1__desc" key="d7-3">
@@ -1616,7 +1634,7 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#eee8e0',
+        bg: BG.warm,
         elements: [
           <h2 className="sf1__title" key="t7-3">数据要多，也要好</h2>,
           <p className="sf1__desc" key="d7-4">
@@ -1632,7 +1650,7 @@ const KP_GROUPS: KPGroup[] = [
         ],
       },
       {
-        bg: '#eee8e0',
+        bg: BG.paper,
         elements: [
           <h2 className="sf1__title" key="t7-4">Lesson 1 完成：蓝核已经醒来</h2>,
           <div className="sf1__definition" key="def7">
@@ -1656,10 +1674,17 @@ const KP_GROUPS: KPGroup[] = [
 /* ── Flatten pages for fullpage.js (with KP index tracking) ───────── */
 interface FlatPage extends PageData {
   kpIndex: number
+  pageIndexInKP: number
+  totalPagesInKP: number
 }
 
 const flatPages: FlatPage[] = KP_GROUPS.flatMap((kp, kpIdx) =>
-  kp.pages.map((page) => ({ ...page, kpIndex: kpIdx })),
+  kp.pages.map((page, pageIdx) => ({
+    ...page,
+    kpIndex: kpIdx,
+    pageIndexInKP: pageIdx,
+    totalPagesInKP: kp.pages.length,
+  })),
 )
 
 /** First section index for each KP */
@@ -1671,7 +1696,7 @@ for (const kp of KP_GROUPS) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  KP indicator (right-top, 7 dots, clickable)                        */
+/*  KP navigation (right-top, horizontal, clickable)                   */
 /* ------------------------------------------------------------------ */
 function KPIndicator({
   activeKP,
@@ -1692,6 +1717,44 @@ function KPIndicator({
           <span className="sf1__kp-label">{kp.label}</span>
         </button>
       ))}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Current KP page indicator (right-middle, vertical)                 */
+/* ------------------------------------------------------------------ */
+function KPPageIndicator({
+  activeKP,
+  currentPage,
+  totalPages,
+  onClickPage,
+}: {
+  activeKP: number
+  currentPage: number
+  totalPages: number
+  onClickPage: (pageIdx: number) => void
+}) {
+  return (
+    <div className="sf1__page-indicator" aria-label={`当前 ${KP_GROUPS[activeKP]?.label ?? ''} 页进度`}>
+      <div className="sf1__page-indicator-meta">
+        <span className="sf1__page-indicator-kp">{KP_GROUPS[activeKP]?.label}</span>
+        <span className="sf1__page-indicator-count">{currentPage + 1} / {totalPages}</span>
+      </div>
+
+      <div className="sf1__page-indicator-track">
+        {Array.from({ length: totalPages }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            className={`sf1__page-dot${i < currentPage ? ' sf1__page-dot--done' : ''}${i === currentPage ? ' sf1__page-dot--active' : ''}`}
+            onClick={() => onClickPage(i)}
+            aria-label={`跳转到 ${KP_GROUPS[activeKP]?.label ?? '当前知识点'} 第 ${i + 1} 页`}
+          >
+            <span className="sf1__page-dot-label">P{i + 1}</span>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }
@@ -1775,6 +1838,8 @@ export default function ScriptF1() {
   const currentPage = flatPages[activeSection]
   const currentStep = steps[activeSection]
   const totalElements = currentPage?.elements.length ?? 0
+  const currentKPPage = currentPage?.pageIndexInKP ?? 0
+  const currentKPTotalPages = currentPage?.totalPagesInKP ?? 0
 
   /* -- fullpage.js init -- */
   const onAfterLoad = useCallback((_origin: unknown, destination: { index: number }) => {
@@ -1895,6 +1960,12 @@ export default function ScriptF1() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ;(fpRef.current as any)?.moveTo(targetSection + 1) // fullpage.js is 1-indexed
   }, [])
+
+  const handleKPPageClick = useCallback((pageIdx: number) => {
+    const targetSection = kpStartIndices[activeKP] + pageIdx
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ;(fpRef.current as any)?.moveTo(targetSection + 1)
+  }, [activeKP])
 
   const handleGameComplete = useCallback(() => {
     setGameComplete(true)
@@ -2048,6 +2119,12 @@ export default function ScriptF1() {
         ))}
       </div>
       <KPIndicator activeKP={activeKP} onClickKP={handleKPClick} />
+      <KPPageIndicator
+        activeKP={activeKP}
+        currentPage={currentKPPage}
+        totalPages={currentKPTotalPages}
+        onClickPage={handleKPPageClick}
+      />
     </div>
   )
 }

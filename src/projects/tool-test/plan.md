@@ -9,7 +9,7 @@
 
 ## Stage 1
 
-- [x] 创建 README 测试文件
+- [ ] 创建 README 测试文件
   在 `src/projects/tool-test/README.md` 中创建一个简短说明文件。
   文件必须包含以下三行文字：
   `# Tool Test Workspace`

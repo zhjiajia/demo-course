@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "alpha",
+      "points": 2
+    },
+    {
+      "id": "beta",
+      "points": 3
+    },
+    {
+      "id": "gamma",
+      "points": 4
+    }
+  ]
+}

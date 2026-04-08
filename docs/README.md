@@ -10,9 +10,10 @@
 
 ## 对话
 对话记录是这个项目最重要的资产，它记录了思想的交流。
-- [2026-04-02 对话记录](./对话历史/conversation-log-2026-04-02.md)
+- 路径为./对话历史/
 - 不要擅自的改动对话记录内容，每次都需要询问。
 ## 文档记录
 - [demo 编写手册](./demo-authoring.md)
 - [沉浸式前端开源库调研](./open-source-libraries.md)
 - [Playwright + Chromium 前端运行时调试法](./playwright-chromium-debugging.md)
+- [工具建设记录](./工具建设记录.md)

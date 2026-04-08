@@ -1,0 +1,4 @@
+TOTAL_ITEMS: 3
+TOTAL_POINTS: 9
+TOP_ITEM: gamma
+IDS: alpha,beta,gamma

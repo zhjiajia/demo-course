@@ -295,8 +295,9 @@ export default function KP4PoseGame({ onComplete }: KP4PoseGameProps) {
           <div style={{
             position: 'relative', width: '100%', aspectRatio: '4/3',
             borderRadius: '12px', overflow: 'hidden',
-            boxShadow: '0 4px 20px rgba(26,26,46,0.15)',
-            background: '#1a1a2e',
+            border: '1px solid rgba(196,149,106,0.24)',
+            boxShadow: '0 12px 30px rgba(90,62,43,0.12)',
+            background: '#f4ede6',
           }}>
             <video
               ref={videoRef}
@@ -322,7 +323,8 @@ export default function KP4PoseGame({ onComplete }: KP4PoseGameProps) {
               transition={{ delay: 0.5 }}
               style={{
                 position: 'absolute', top: 8, right: 8,
-                background: 'rgba(26,26,46,0.7)', color: '#5b8dad',
+                background: 'rgba(255,255,255,0.82)', color: 'rgba(31,36,51,0.72)',
+                border: '1px solid rgba(196,149,106,0.2)',
                 padding: '0.25rem 0.6rem', borderRadius: '6px',
                 fontSize: '0.75rem', fontFamily: 'monospace',
               }}
